@@ -53,4 +53,16 @@ def format_schema_for_prompt(schema: dict[str, Any]) -> str:
 
         sections.append("\n".join(lines))
 
-    return "\n\n".join(sections)
+    relationships: list[str] = []
+    for table_name in sorted(tables):
+        for foreign_key in tables[table_name]["foreign_keys"]:
+            if len(foreign_key["columns"]) == 1 and len(foreign_key["referred_columns"]) == 1:
+                relationships.append(
+                    f"  {table_name}.{foreign_key['columns'][0]} -> "
+                    f"{foreign_key['referred_table']}.{foreign_key['referred_columns'][0]}"
+                )
+
+    output = "\n\n".join(sections)
+    if relationships:
+        output += "\n\nRELATIONSHIPS\n" + "\n".join(relationships)
+    return output

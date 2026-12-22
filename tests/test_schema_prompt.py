@@ -40,6 +40,8 @@ def test_formatter_includes_columns_keys_and_relationships():
     assert "customer_id INTEGER NOT NULL PRIMARY KEY" in prompt_text
     assert "TABLE orders" in prompt_text
     assert "customer_id INTEGER NOT NULL REFERENCES customers.customer_id" in prompt_text
+    assert "RELATIONSHIPS" in prompt_text
+    assert "orders.customer_id -> customers.customer_id" in prompt_text
     assert prompt_text.index("TABLE customers") < prompt_text.index("TABLE orders")
 
 

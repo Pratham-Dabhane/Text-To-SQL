@@ -1,0 +1,12 @@
+[
+  {"id":"l01","question":"List all book titles alphabetically.","sql":"SELECT title FROM books ORDER BY title","expected_rows":[["Clear Light"],["Fire Mountain"],["Malgudi Days"],["River Song"]]},
+  {"id":"l02","question":"How many books are there in each genre?","sql":"SELECT genre, COUNT(*) FROM books GROUP BY genre ORDER BY genre","expected_rows":[["Fiction",3],["History",1]]},
+  {"id":"l03","question":"What is the average daily fee for books?","sql":"SELECT AVG(daily_fee) FROM books","expected_rows":[[2.875]]},
+  {"id":"l04","question":"List book titles written by Anita Desai.","sql":"SELECT b.title FROM books b JOIN authors a ON a.author_id = b.author_id WHERE a.author_name = 'Anita Desai' ORDER BY b.title","expected_rows":[["Clear Light"],["Fire Mountain"]]},
+  {"id":"l05","question":"Which books are currently on loan?","sql":"SELECT b.title FROM books b JOIN loans l ON l.book_id = b.book_id WHERE l.returned_on IS NULL ORDER BY b.title","expected_rows":[["Fire Mountain"],["Malgudi Days"]]},
+  {"id":"l06","question":"How many loans does each member have? Return member names and counts.","sql":"SELECT m.member_name, COUNT(l.loan_id) FROM members m LEFT JOIN loans l ON l.member_id = m.member_id GROUP BY m.member_name ORDER BY m.member_name","expected_rows":[["Isha Mehta",2],["Jon Bell",2],["Kiran Shah",1]]},
+  {"id":"l07","question":"Which members joined after February 1, 2024?","sql":"SELECT member_name FROM members WHERE joined_on > DATE '2024-02-01' ORDER BY member_name","expected_rows":[["Jon Bell"],["Kiran Shah"]]},
+  {"id":"l08","question":"What is the total daily fee of all books?","sql":"SELECT SUM(daily_fee) FROM books","expected_rows":[[11.5]]},
+  {"id":"l09","question":"List authors who have at least one book on loan.","sql":"SELECT DISTINCT a.author_name FROM authors a JOIN books b ON b.author_id = a.author_id JOIN loans l ON l.book_id = b.book_id ORDER BY a.author_name","expected_rows":[["Anita Desai"],["R K Narayan"],["Vikram Seth"]]},
+  {"id":"l10","question":"How many loans are still unreturned?","sql":"SELECT COUNT(*) FROM loans WHERE returned_on IS NULL","expected_rows":[[2]]}
+]
