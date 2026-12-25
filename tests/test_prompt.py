@@ -26,6 +26,8 @@ def test_prompt_includes_question_schema_and_rules():
     assert "filters products.unit_price" in prompt
     assert "whose orders were placed before July 5" in prompt
     assert "Return every product priced below 20" in prompt
+    assert "<semantic_layer>" in prompt
+    assert "delivered_revenue" in prompt
 
 
 @pytest.mark.parametrize("question,schema_text", [("", "TABLE customers"), ("List customers", "")])

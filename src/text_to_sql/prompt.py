@@ -1,9 +1,12 @@
 """Build consistent text-to-SQL prompts."""
 
 from text_to_sql.prompt_examples import format_examples
+from text_to_sql.semantic_layer import format_semantic_layer, load_semantic_layer
 
 
-def build_sql_generation_prompt(question: str, schema_text: str) -> str:
+def build_sql_generation_prompt(
+    question: str, schema_text: str, semantic_text: str | None = None
+) -> str:
     """Combine a user question and approved schema text into one prompt."""
     if not question.strip():
         raise ValueError("Question must not be blank.")
@@ -11,6 +14,7 @@ def build_sql_generation_prompt(question: str, schema_text: str) -> str:
         raise ValueError("Schema text must not be blank.")
 
     examples = format_examples()
+    semantic_text = semantic_text or format_semantic_layer(load_semantic_layer())
 
     return f"""Generate one PostgreSQL SELECT query that answers the question.
 Select exactly the fields requested. Distinguish product_name from category:
@@ -46,6 +50,10 @@ Do not use INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, or multiple statements.
 <schema>
 {schema_text.strip()}
 </schema>
+
+<semantic_layer>
+{semantic_text.strip()}
+</semantic_layer>
 
 <question>
 {question.strip()}

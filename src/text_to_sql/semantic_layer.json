@@ -1,0 +1,25 @@
+{
+  "metrics": {
+    "revenue": {
+      "definition": "Sum of order quantity multiplied by product unit price.",
+      "expression": "orders.quantity * products.unit_price",
+      "join": "orders.product_id = products.product_id",
+      "default_status": "all orders"
+    },
+    "delivered_revenue": {
+      "definition": "Revenue from delivered orders only.",
+      "expression": "orders.quantity * products.unit_price",
+      "join": "orders.product_id = products.product_id",
+      "filter": "orders.status = 'delivered'"
+    }
+  },
+  "synonyms": {
+    "customer": "customers",
+    "product": "products",
+    "order": "orders"
+  },
+  "rules": [
+    "Revenue must use quantity multiplied by unit_price; never sum unit_price alone.",
+    "Delivered revenue must filter orders.status to delivered."
+  ]
+}
